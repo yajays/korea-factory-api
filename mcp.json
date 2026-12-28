@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "korea-factory": {
+      "type": "http",
+      "url": "https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/tools"
+    }
+  }
+}
