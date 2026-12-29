@@ -4,9 +4,13 @@
 
 [한국산업단지공단의 2025년 12월 31일 기준 공장등록 자료](https://www.data.go.kr/data/15105482/fileData.do) 220,705건을 바탕으로 96개 품목군의 등록공장 수를 지역별로 조회합니다. 한 회사가 여러 공장을 운영하면 공장별로 집계됩니다. 현재 가동 여부와 실제 생산 능력은 별도 확인이 필요합니다.
 
+## 한국 유압실린더 제조업체 찾기
+
+[무료 공장 샘플](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/sample?q=hydraulic+cylinder)에서 등록공장명과 시군구, 생산품 원문을 확인하세요. [96개 품목 안내](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/en/products)에는 각 품목별로 전국 고정 예시를 최대 3곳까지 제공합니다. 샘플은 지역 선택에 따라 바뀌지 않습니다. 유료 목록은 별도 요청으로 한 번에 최대 20곳을 조회합니다.
+
 ## 무료 조회
 
-예제 폴더에서 Python 3 또는 Node.js 20 이상을 사용해 실행할 수 있습니다. 예제에는 지갑 연결이나 자동 결제 기능이 없습니다.
+예제 폴더에서 Python 3 또는 Node.js 20 이상을 사용해 실행할 수 있습니다. 아래 명령은 결제나 지갑 연결 없이 실행됩니다.
 
 ```sh
 python3 count.py '유압실린더' '인천,경기'
@@ -19,7 +23,7 @@ node example.mjs
 
 ## AI 에이전트 연결
 
-MCP의 Streamable HTTP 연결 주소는 `https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/tools`입니다. [설정 예시](mcp.json)를 참고하세요. 무료로 품목과 지역, 등록 건수, 요금을 확인할 수 있습니다.
+MCP의 Streamable HTTP 연결 주소는 `https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/tools`입니다. [설정 예시](mcp.json)를 참고하세요. 무료로 공장 예시와 품목, 지역, 등록 건수, 요금을 확인할 수 있습니다.
 
 > 인천과 경기에 등록된 유압실린더 관련 공장이 몇 곳인지 지역별로 보여줘. 전체 검색과 직접 관련 품목 필터를 비교해 줘.
 
@@ -28,3 +32,7 @@ MCP의 Streamable HTTP 연결 주소는 `https://korea-factory-gateway.swoonyarb
 공장 명단은 건당 0.05 USDC, 개별 공장 상세는 0.10 USDC, 후보 추천은 0.30 USDC, 2~4개 공장 비교는 0.50 USDC입니다. 명단과 추천은 한 요청에 최대 20개 공장을 반환합니다. 무료 MCP 도구는 결제할 수 없습니다.
 
 유료 HTTP 요청은 Base 네트워크의 USDC와 x402 v2를 지원하는 결제 클라이언트가 필요합니다. [무료 요금 확인](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/quote?operation=search)과 결제 조건을 검토한 뒤 승인하세요. 수취 주소로 직접 송금하지 마세요.
+
+## 외부 AI의 건별 결제 연동
+
+Node.js 22 이상에서 `node agent.mjs "hydraulic cylinder" Incheon`을 실행하면 무료 표본과 지역별 건수, 실제 결제 조건을 조회합니다. 이 명령으로 결제되지 않습니다. [영문 연동 예시](README.md#agent-integration)의 구매 함수는 구매자 측 지갑과 사전에 확인한 수취 주소, 건별 승인 절차를 별도로 연결해야만 작동합니다. 결과가 불명확하면 추가 서명 없이 먼저 기존 거래를 확인하세요.

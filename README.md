@@ -2,7 +2,7 @@
 
 [한국어 안내](README.ko.md) · [Official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=korea-factory) · [Live API status](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/health)
 
-Where are hydraulic cylinder factories concentrated in South Korea? Check regional counts in English or Korean before buying a supplier list. This independent service uses 220,705 factory site registrations from the [KICOX data release](https://www.data.go.kr/data/15105482/fileData.do) dated 31 December 2025.
+Find hydraulic cylinder manufacturers in South Korea, compare registered factory locations and search for industrial suppliers. [View real sample records](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/sample?q=hydraulic+cylinder) or [browse 96 product groups](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/en/products). Check regional counts in English or Korean before buying a supplier list. This independent service uses 220,705 factory site registrations from the [KICOX data release](https://www.data.go.kr/data/15105482/fileData.do) dated 31 December 2025.
 
 [Try the explorer](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/?lang=en) · [English guide](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/en) · [OpenAPI](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/openapi.json) · [Product dictionary](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/terms)
 
@@ -14,6 +14,14 @@ Where are hydraulic cylinder factories concentrated in South Korea? Check region
 | [Hydraulic cylinders, Incheon and Gyeonggi](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/count?q=hydraulic+cylinder&region=Incheon,Gyeonggi) | 47 | 44 |
 | [Hydraulic breakers, nationwide](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/count?q=hydraulic+breaker) | 56 | 50 |
 | [Heat treatment, nationwide](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/count?q=heat+treatment) | 488 | 369 |
+
+## Free sample
+
+```sh
+curl 'https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/sample?q=hydraulic+cylinder'
+```
+
+The example records for hydraulic cylinders include (주)대한유압, (주)대흥유압 and (주)세일유압 in Namdong-gu, Incheon. The sample is fixed nationwide and cannot be paged. Check the product field and verify the supplier before relying on a registration.
 
 ## First query
 
@@ -34,15 +42,16 @@ python3 mcp_example.py
 
 ## Connect an agent
 
-Use Streamable HTTP at `https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/tools`. See [mcp.json](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/kit/mcp.json) for a client configuration example. The public MCP server is read only. Its three tools cannot make purchases.
+Use Streamable HTTP at `https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/tools`. See [mcp.json](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/kit/mcp.json) for a client configuration example. The public MCP server is read only. Its four tools cannot make purchases.
 
+* `korea_factory_sample` takes one product and returns up to three fixed national examples with registry IDs, factory names and product evidence.
 * `korea_factory_terms` lists 96 bilingual product groups and 17 regions.
 * `korea_factory_count` takes one supported product, an optional comma separated region list and an optional scope.
 * `korea_factory_price_example` returns a price preview without a charge.
 
 Try asking "How many sites in Incheon and Gyeonggi mention hydraulic cylinders? Compare all matches with direct matches and show both regions separately."
 
-See [the Python client](mcp_example.py) for an example of initializing a stateless MCP session, listing the tools and calling the count tool. It sends no payment requests.
+See [the Python client](mcp_example.py) for an example of initializing a stateless MCP session, listing the tools and calling the count and sample tools. It sends no payment requests.
 
 ## Optional paid HTTP requests
 
@@ -59,3 +68,23 @@ An unsigned GET on a paid path returns HTTP 402 and PAYMENT-REQUIRED when availa
 
 [Hydraulic breakers](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/en/hydraulic-breakers) · [Hydraulic cylinders](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/en/hydraulic-cylinders) · [Heat treatment](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/en/heat-treatment)
 
+
+## Agent integration
+
+With Node.js 22 or later, run `node agent.mjs "hydraulic cylinder" Incheon`. The command checks free samples and counts and validates a live quote. It never signs or sends a payment.
+
+For an optional single purchase, install `@x402/core@2.35.0` and `@x402/evm@2.35.0` in the buyer application. Pass the buyer's existing wallet interface and a trusted recipient address from independent configuration. Confirm the exact request and recipient in the buyer application. Never paste a private key or a payment signature into a chat or log.
+
+```js
+import {x402Client} from '@x402/core/client';
+import {ExactEvmScheme} from '@x402/evm/exact/client';
+import {prepareSearch} from './agent.mjs';
+
+export async function orderOnce(buyerSigner, trustedRecipient, confirmOrder) {
+  const search = await prepareSearch('hydraulic cylinder', 'Incheon');
+  const client = new x402Client().register('eip155:8453', new ExactEvmScheme(buyerSigner));
+  return search.purchase({client, expectedRecipient:trustedRecipient, approve:confirmOrder});
+}
+```
+
+The callback receives the URL, match count, network, recipient and price. Only a literal boolean `true` allows a single signature for 0.05 USDC. After any signing or delivery error, stop and reconcile the original payment. This sample never retries automatically.

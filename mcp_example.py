@@ -46,3 +46,11 @@ if __name__ == "__main__":
         raise RuntimeError("Count failed")
     data = json.loads(result["content"][0]["text"])
     print("Registered sites:", data["count"], "Direct matches:", data["direct"])
+    sample = rpc("tools/call", {
+        "name": "korea_factory_sample",
+        "arguments": {"q": "한국의 유압실린더 업체 찾아줘"},
+    }, 4)
+    if sample.get("isError"):
+        raise RuntimeError("Sample query failed")
+    for site in json.loads(sample["content"][0]["text"])["examples"]:
+        print(site["company"], site["district"], site["matchedText"])
