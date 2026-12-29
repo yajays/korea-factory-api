@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "site.chatgpt.swoonyarbor2048.korea-factory-gateway/korea-factory",
-  "description": "Find Korean manufacturers by product. Free factory samples and regional counts in English and Korean.",
+  "description": "Find Korean manufacturers by product. Free factory samples and counts in Korean or English.",
   "version": "2.2.0",
   "title": "Korea Factory API",
   "websiteUrl": "https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/en",
