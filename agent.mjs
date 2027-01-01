@@ -21,11 +21,11 @@ export async function prepareSearch(q='hydraulic cylinder',region=''){
  const offer=decode(r.headers.get('payment-required'));
  const a=offer.accepts?.[0];
  if(offer.x402Version!==2||offer.resource?.url!==origin+'/v1/search'||offer.accepts?.length!==1||
-   a?.network!==chain||a.scheme!=='exact'||a.asset?.toLowerCase()!==usdc||a.amount!=='50000'||
+   a?.network!==chain||a.scheme!=='exact'||a.asset?.toLowerCase()!==usdc||a.amount!=='40000'||
    !/^0x[0-9a-f]{40}$/i.test(a.payTo)||a.extra?.name!=='USD Coin'||a.extra?.version!=='2'||
    !Number.isInteger(a.maxTimeoutSeconds)||a.maxTimeoutSeconds<=0||a.maxTimeoutSeconds>300)
     throw Error('Unexpected terms. No purchase.');
- const info=Object.freeze({url,count,network:chain,priceUSDC:'0.05',payTo:a.payTo});
+ const info=Object.freeze({url,count,network:chain,priceUSDC:'0.04',payTo:a.payTo});
  let used=false;
  async function purchase({client,expectedRecipient,approve}={}){
   if(used)throw Error('This quote was already used. Never sign twice for an uncertain order.');
