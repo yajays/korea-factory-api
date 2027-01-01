@@ -6,6 +6,20 @@ Find hydraulic cylinder manufacturers in South Korea, compare registered factory
 
 [Try the explorer](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/?lang=en) · [English guide](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/en) · [OpenAPI](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/openapi.json) · [Product dictionary](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/terms)
 
+## Korean trade by HS code
+
+[Check availability and prices for HS 841221](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/trade?hs=841221) for free. Substitute any six digit HS code, keeping leading zeros. The free check returns report names, fields and prices. Each report requires its own authorization.
+
+| Report | Example for HS 841221 | USDC per call |
+| --- | --- | ---: |
+| [Peak months](https://quaylane.swoonyarbor2048.chatgpt.site/services/korea-seasonality) | August accounted for 9.78% of annual imports on average across 2023 to 2025. | 0.01 |
+| [Export gains and losses](https://quaylane.swoonyarbor2048.chatgpt.site/services/korea-destinations) | Exports to the UK rose by USD 4,748,141 in January through July 2026 compared with the same period in 2025. | 0.02 |
+| [Import unit values by origin](https://quaylane.swoonyarbor2048.chatgpt.site/services/korea-unitvalues) | In January through July 2026, imports averaged USD 8.40 per net kg across 42 origins with positive value and weight. | 0.03 |
+
+These national aggregates use [Korea Customs Service data](https://www.data.go.kr/data/15100475/openapi.do) through July 2026. Product mix affects unit values. Use them for comparison, and ask individual suppliers for quotes.
+
+Try the free MCP tool `korea_trade_coverage` with `{"hs":"841221"}` or [browse the reports on Quaylane](https://quaylane.swoonyarbor2048.chatgpt.site/).
+
 ## What the results mean
 
 | Query | All matches | Direct matches |
@@ -42,7 +56,7 @@ python3 mcp_example.py
 
 ## Connect an agent
 
-Use Streamable HTTP at `https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/tools`. See [mcp.json](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/kit/mcp.json) for a client configuration example. The public MCP server is read only. Its four tools cannot make purchases.
+Use Streamable HTTP at `https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/tools`. See [mcp.json](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/kit/mcp.json) for a client configuration example. The public MCP server is read only. Its tools cannot make purchases.
 
 * `korea_factory_sample` takes one product and returns up to three fixed national examples with registry IDs, factory names and product evidence.
 * `korea_factory_terms` lists 96 bilingual product groups and 17 regions.
@@ -57,8 +71,8 @@ See [the Python client](mcp_example.py) for an example of initializing a statele
 
 | GET route | USDC per request | Result |
 | --- | ---: | --- |
-| /v1/search | 0.05 | Names, districts, product descriptions and registry IDs |
-| /v1/detail | 0.10 | A registered location and available industrial park data |
+| /v1/search | 0.04 | Names, districts, product descriptions and registry IDs |
+| /v1/detail | 0.05 | A registered location and available industrial park data |
 | /v1/recommend | 0.30 | Candidate ranking by reported products and record completeness |
 | /v1/compare | 0.50 | Comparison of two to four distinct registry IDs |
 
@@ -87,4 +101,4 @@ export async function orderOnce(buyerSigner, trustedRecipient, confirmOrder) {
 }
 ```
 
-The callback receives the URL, match count, network, recipient and price. Only a literal boolean `true` allows a single signature for 0.05 USDC. After any signing or delivery error, stop and reconcile the original payment. This sample never retries automatically.
+The callback receives the URL, match count, network, recipient and price. Only a literal boolean `true` allows a single signature for 0.04 USDC. After any signing or delivery error, stop and reconcile the original payment. This sample never retries automatically.
