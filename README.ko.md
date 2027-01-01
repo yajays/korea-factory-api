@@ -8,6 +8,20 @@
 
 [무료 공장 샘플](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/sample?q=hydraulic+cylinder)에서 등록공장명과 시군구, 생산품 원문을 확인하세요. [96개 품목 안내](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/en/products)에는 각 품목별로 전국 고정 예시를 최대 3곳까지 제공합니다. 샘플은 지역 선택에 따라 바뀌지 않습니다. 유료 목록은 별도 요청으로 한 번에 최대 20곳을 조회합니다.
 
+## HS 코드별 한국 수출입 분석
+
+[HS 841221 무료 조회](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/trade?hs=841221)에서 지원 보고서와 가격을 확인할 수 있습니다. 다른 품목은 앞자리 0을 포함해 HS 코드 6자리를 입력하세요. 보고서별로 구매 승인이 필요합니다.
+
+| 보고서 | HS 841221 분석 예시 | 건당 USDC |
+| --- | --- | ---: |
+| [수출입 성수기](https://quaylane.swoonyarbor2048.chatgpt.site/services/korea-seasonality) | 2023~2025년 평균으로 8월 수입액이 연간 수입액의 9.78%를 차지했습니다. | 0.01 |
+| [수출 증가·감소 시장](https://quaylane.swoonyarbor2048.chatgpt.site/services/korea-destinations) | 2026년 1~7월 영국 수출액이 전년 동기보다 4,748,141달러 증가했습니다. | 0.02 |
+| [원산지별 수입 단가](https://quaylane.swoonyarbor2048.chatgpt.site/services/korea-unitvalues) | 2026년 1~7월 수입액과 중량이 모두 양수인 원산지 42곳의 가중평균은 kg당 8.40달러였습니다. | 0.03 |
+
+2026년 7월까지의 [관세청 국가별 수출입 통계](https://www.data.go.kr/data/15100475/openapi.do)를 사용합니다. kg당 수입액은 제품 구성에 따라 달라질 수 있습니다. 실제 구매 단가는 공급사에 확인하세요.
+
+MCP에서 `korea_trade_coverage`에 `{"hs":"841221"}`을 입력하면 결제 없이 지원 범위를 확인할 수 있습니다.
+
 ## 무료 조회
 
 예제 폴더에서 Python 3 또는 Node.js 20 이상을 사용해 실행할 수 있습니다. 아래 명령은 결제나 지갑 연결 없이 실행됩니다.
@@ -29,7 +43,7 @@ MCP의 Streamable HTTP 연결 주소는 `https://korea-factory-gateway.swoonyarb
 
 ## 유료 상세 조회
 
-공장 명단은 건당 0.05 USDC, 개별 공장 상세는 0.10 USDC, 후보 추천은 0.30 USDC, 2~4개 공장 비교는 0.50 USDC입니다. 명단과 추천은 한 요청에 최대 20개 공장을 반환합니다. 무료 MCP 도구는 결제할 수 없습니다.
+공장 명단은 건당 0.04 USDC, 개별 공장 상세는 0.05 USDC, 후보 추천은 0.30 USDC, 2~4개 공장 비교는 0.50 USDC입니다. 명단과 추천은 한 요청에 최대 20개 공장을 반환합니다. 무료 MCP 도구는 결제할 수 없습니다.
 
 유료 HTTP 요청은 Base 네트워크의 USDC와 x402 v2를 지원하는 결제 클라이언트가 필요합니다. [무료 요금 확인](https://korea-factory-gateway.swoonyarbor2048.chatgpt.site/v1/quote?operation=search)과 결제 조건을 검토한 뒤 승인하세요. 수취 주소로 직접 송금하지 마세요.
 
